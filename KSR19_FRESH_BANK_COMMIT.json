@@ -1,0 +1,8 @@
+{
+  "schema": "cain42.ksr19.fresh-bank-commit.v1",
+  "sha256": "03666dc5944d54a7ca6a4510e5508e780d905d98dc8479e12fd3e20dd72c54af",
+  "n_tasks": 48,
+  "n_rejected": 0,
+  "committed_at": "2026-12-02T09:58:53Z",
+  "note": "Protected confirmatory bank. Improvers never read this file; only the evaluator process does."
+}

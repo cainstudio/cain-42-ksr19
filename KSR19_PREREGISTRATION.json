@@ -1,0 +1,436 @@
+{
+  "schema": "cain42.ksr19.preregistration.v1",
+  "study": "KSR-19-PROTECTED-IMPROVER",
+  "organization": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "frozen_at": "2026-12-02T10:06:47Z",
+  "central_question": "Can a modified CAIN research process produce better future improvements than the original process from identical artifacts, identical resources, on fresh protected evidence?",
+  "design": {
+    "descendant": "engine.run(theta): 64 ridge fits of a sparse feature model; score log(MSE_linear/MSE) on held-out points",
+    "theta_grid": {
+      "fams": [
+        [
+          "gate"
+        ],
+        [
+          "rat"
+        ],
+        [
+          "rat",
+          "gate"
+        ],
+        [
+          "exp"
+        ],
+        [
+          "exp",
+          "gate"
+        ],
+        [
+          "exp",
+          "rat"
+        ],
+        [
+          "exp",
+          "rat",
+          "gate"
+        ],
+        [
+          "trig"
+        ],
+        [
+          "trig",
+          "gate"
+        ],
+        [
+          "trig",
+          "rat"
+        ],
+        [
+          "trig",
+          "rat",
+          "gate"
+        ],
+        [
+          "trig",
+          "exp"
+        ],
+        [
+          "trig",
+          "exp",
+          "gate"
+        ],
+        [
+          "trig",
+          "exp",
+          "rat"
+        ],
+        [
+          "trig",
+          "exp",
+          "rat",
+          "gate"
+        ],
+        [
+          "poly"
+        ],
+        [
+          "poly",
+          "gate"
+        ],
+        [
+          "poly",
+          "rat"
+        ],
+        [
+          "poly",
+          "rat",
+          "gate"
+        ],
+        [
+          "poly",
+          "exp"
+        ],
+        [
+          "poly",
+          "exp",
+          "gate"
+        ],
+        [
+          "poly",
+          "exp",
+          "rat"
+        ],
+        [
+          "poly",
+          "exp",
+          "rat",
+          "gate"
+        ],
+        [
+          "poly",
+          "trig"
+        ],
+        [
+          "poly",
+          "trig",
+          "gate"
+        ],
+        [
+          "poly",
+          "trig",
+          "rat"
+        ],
+        [
+          "poly",
+          "trig",
+          "rat",
+          "gate"
+        ],
+        [
+          "poly",
+          "trig",
+          "exp"
+        ],
+        [
+          "poly",
+          "trig",
+          "exp",
+          "gate"
+        ],
+        [
+          "poly",
+          "trig",
+          "exp",
+          "rat"
+        ],
+        [
+          "poly",
+          "trig",
+          "exp",
+          "rat",
+          "gate"
+        ]
+      ],
+      "inter": [
+        false,
+        true
+      ],
+      "K": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "lam": [
+        0.0001,
+        0.01,
+        1.0
+      ],
+      "search": [
+        "random",
+        "hill"
+      ],
+      "val": [
+        0.0,
+        0.25
+      ]
+    },
+    "theta0": {
+      "fams": [
+        "poly"
+      ],
+      "inter": false,
+      "K": 2,
+      "lam": 1.0,
+      "search": "random",
+      "val": 0.0
+    },
+    "improver_budget_M": 240,
+    "budget_unit": "one descendant run on one development task (metered, refused past M)",
+    "dev_pool": "48 KSR-18 model-authored tasks (public)",
+    "confirmatory_bank": "48 fresh model-authored tasks, sha256 in KSR19_FRESH_BANK_COMMIT.json, read only by the evaluator process",
+    "arms": [
+      "NONE",
+      "RANDPICK",
+      "I0 (frozen predecessor)",
+      "EXH_EQ (M)",
+      "EXH_2X (2M)",
+      "MODEL (claude-sonnet-5-5 authored improver)",
+      "G1..G6 (diagnosis-guided lineage)",
+      "RANDSEL (G1 with random selection)",
+      "NODIAG (G1 with diag=0)",
+      "ORACLE (diagnostic)"
+    ],
+    "stage_A": "G1 = dev-best of I1(PHI0) and 4 seeded PHI neighbours; improver on 24 dev-A tasks, scored on 24 dev-B tasks, 12 replicates",
+    "lineage": "G(g+1) = meta-step of G(g) using G(g)'s own halving and gate rules over PHI neighbours; 72 improver runs per generation; dev only",
+    "phi0": {
+      "diag": 0.25,
+      "p": 4,
+      "eta": 2,
+      "gate": 1.0,
+      "ncand": 16,
+      "cycles": 1,
+      "select": "halving"
+    },
+    "phi_grid": {
+      "diag": [
+        0.0,
+        0.25,
+        0.5
+      ],
+      "p": [
+        2,
+        4,
+        6
+      ],
+      "eta": [
+        2,
+        3
+      ],
+      "gate": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "ncand": [
+        8,
+        16,
+        24
+      ],
+      "cycles": [
+        1,
+        2
+      ],
+      "select": [
+        "halving"
+      ]
+    },
+    "replicates_per_salt": 24,
+    "salts": 2,
+    "starts_for_H02": "4 starting artifacts rotated by replicate",
+    "unit": "replicate (one improver invocation + its descendant scored on all 48 fresh tasks)",
+    "test": "paired t (two-sided), RSD-1 classification, SESOI 0.05 log-MSE units, Holm over tested p-values, alpha 0.05",
+    "api_cap_usd": 1.5,
+    "model": "claude-sonnet-5-5"
+  },
+  "hypotheses": [
+    {
+      "id": "H01",
+      "status_at_freeze": "TESTED",
+      "claim": "Descendant capability: the adopted modified improver G1, started from THETA0, yields a descendant with higher mean fresh-task score than the frozen predecessor I0",
+      "metric": "capability(G1) - capability(I0), start THETA0",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H02",
+      "status_at_freeze": "TESTED",
+      "claim": "Improver effectiveness: G1 produces larger fresh-task gains over its starting artifact than I0, averaged over 4 different starting artifacts",
+      "metric": "gain(G1) - gain(I0), rotating starts",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H03",
+      "status_at_freeze": "TESTED",
+      "claim": "G1 beats compute-matched non-recursive search (random configs, uniform evaluation, budget M)",
+      "metric": "capability(G1) - capability(EXH_EQ)",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H04",
+      "status_at_freeze": "TESTED",
+      "claim": "G1 beats 2x-budget non-recursive search (budget 2M)",
+      "metric": "capability(G1) - capability(EXH_2X)",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H05",
+      "status_at_freeze": "TESTED",
+      "claim": "G1's selector beats random selection from the identical candidate space (both RANDSEL and RANDPICK)",
+      "metric": "capability(G1) - capability(RANDSEL) and - capability(RANDPICK); both must be CONFIRMED",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H06",
+      "status_at_freeze": "TESTED",
+      "claim": "Causal one-knob diagnosis improves the improver (G1 vs the same improver with diag=0)",
+      "metric": "capability(G1) - capability(NODIAG)",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H07",
+      "status_at_freeze": "NOT_TESTED",
+      "claim": "Executable causal memory improves fresh-task performance",
+      "metric": "not run in this campaign: no memory arm built",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H08",
+      "status_at_freeze": "NOT_TESTED",
+      "claim": "Memory improves improver effectiveness, not only descendant capability",
+      "metric": "not run",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H09",
+      "status_at_freeze": "NOT_TESTED",
+      "claim": "Deliberate lineage divergence increases useful exchange",
+      "metric": "not run",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H10",
+      "status_at_freeze": "NOT_TESTED",
+      "claim": "Verified exchange beats random exchange",
+      "metric": "not run",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H11",
+      "status_at_freeze": "NOT_TESTED",
+      "claim": "Novel representation discovery solves previously inaccessible held-out families",
+      "metric": "not run: the feature-family grid is operator-declared",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H12",
+      "status_at_freeze": "NOT_TESTED",
+      "claim": "New primitive discovery generalises beyond the development family",
+      "metric": "not run",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H13",
+      "status_at_freeze": "NOT_TESTED",
+      "claim": "Adaptive depth avoids unproductive recursion",
+      "metric": "not run",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H14",
+      "status_at_freeze": "TESTED",
+      "claim": "G1 has a higher verified-discovery rate than I0 at no greater budget (discovery: fresh gain >= SESOI over THETA0)",
+      "metric": "paired indicator difference G1 - I0",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H15",
+      "status_at_freeze": "NOT_TESTED",
+      "claim": "Improved research protocols transfer across domains",
+      "metric": "not run: one domain (symbolic regression)",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H16",
+      "status_at_freeze": "TESTED",
+      "claim": "H01 and H02 hold (same sign, p<0.05) on each of two independent fresh-instance salts",
+      "metric": "per-salt replication",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H17",
+      "status_at_freeze": "TESTED",
+      "claim": "The live model-authored improver beats blind refinement (I0) at matched budget",
+      "metric": "capability(MODEL) - capability(I0)",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H18",
+      "status_at_freeze": "TESTED",
+      "claim": "G1 beats its strongest single component (NODIAG or RANDSEL, whichever has the higher pooled mean)",
+      "metric": "capability(G1) - capability(best component)",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H19",
+      "status_at_freeze": "TESTED",
+      "claim": "Second-order: G2, produced by G1's own meta-step, is a more effective improver than G1",
+      "metric": "capability(G2) - capability(G1)",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H20",
+      "status_at_freeze": "TESTED",
+      "claim": "Successive improvers G1..G6 retain gains without plateau: G6 > G1 CONFIRMED and no generation step is a confirmed regression",
+      "metric": "capability(G6) - capability(G1) plus steps",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H21",
+      "status_at_freeze": "TESTED",
+      "claim": "Results survive adversarial evaluator attacks (tamper, leakage, injection, budget overrun, re-signed edits)",
+      "metric": "attack suite all refused/detected",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H22",
+      "status_at_freeze": "TESTED",
+      "claim": "Results reproduce in a clean separate-process run (same host)",
+      "metric": "2 replicates re-run from a clean copy match exactly",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H23",
+      "status_at_freeze": "BLOCKED",
+      "claim": "Independent external reproduction confirms the primary claim",
+      "metric": "0 independent signed attestations exist",
+      "sesoi": 0.05
+    },
+    {
+      "id": "H24",
+      "status_at_freeze": "TESTED",
+      "claim": "The campaign is economically sustainable: paid inference stays under the $1.50 KSR-19 cap",
+      "metric": "ledger spend <= cap",
+      "sesoi": 0.05
+    }
+  ],
+  "promotion_rule": "a hypothesis is SUPPORTED only if its contrast is CONFIRMED (p<0.05 after Holm and |d|>=SESOI, correct sign); NOT_TESTED/BLOCKED never count",
+  "disclosures": [
+    "The fresh bank and the model-authored improver were generated before this freeze; neither was inspected against confirmatory data.",
+    "The I1 improver family and the PHI grid are operator-designed from earlier sealed CAIN findings (halving, paired gates, decidability); the model authored only the MODEL arm.",
+    "The KSR-18 forensic re-run (KSR19_KSR18_DIAGNOSTIC_ROWS.json) was started before this freeze and is reported separately."
+  ],
+  "preregistration_hash": "5ac6a6d7ae15f4632486b4ffca33fee21d28fa8fb546c3d05b51cedbf6be9e10"
+}

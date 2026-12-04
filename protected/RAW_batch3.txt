@@ -1,0 +1,22 @@
+{"tasks":[
+{"name":"gaussian_gated_sine_product","description":"Sine of a product gated by a Gaussian in x2, plus a cosine-modulated linear term","expr":"sin(x0*x1)*exp(-0.5*x2**2) + 0.3*x3*cos(x0)"},
+{"name":"phase_shifted_cosine_decay","description":"Cosine with product phase and exponential decay in |x3|","expr":"cos(x0 + x1*x2)*exp(-abs(x3)/2)"},
+{"name":"rational_damped_sine_product","description":"Linear in x0 times sine of a product, damped by a rational factor in x3","expr":"x0*sin(x1*x2)/(1 + x3**2)"},
+{"name":"product_squared_gaussian_wave","description":"Gaussian decay in the squared product x0*x1 times a sine of a mixed phase","expr":"exp(-0.1*(x0*x1)**2)*sin(2*x2 + x3)"},
+{"name":"saturating_trig_product","description":"Product of sine and cosine times a saturating x2*x3 term","expr":"sin(x0)*cos(x1)*x2*x3/(1 + abs(x2*x3))"},
+{"name":"decaying_cosine_with_side_wave","description":"Cosine in x2 with envelope decaying in |x0*x1| plus a sine-modulated linear term","expr":"exp(-abs(x0*x1)/3)*cos(3*x2) + 0.2*x3*sin(x0)"},
+{"name":"tanh_gated_sine_sum","description":"tanh of a product gating a sine of a sum, plus a bilinear drift","expr":"tanh(x0*x3)*sin(x1 + x2) + 0.1*x0*x1"},
+{"name":"gaussian_envelope_fast_sine","description":"Linear in x0 with Gaussian envelope in x1 and a sine of a product frequency","expr":"x0*exp(-x1**2/2)*sin(2*x2*x3)"},
+{"name":"double_cosine_product_phase","description":"Two cosines with product phases, weakly damped by x0","expr":"cos(x0*x1)*cos(x2*x3)/(1 + 0.1*x0**2)"},
+{"name":"sine_sum_difference_gaussian","description":"Sine of a sum times Gaussian in the difference x2-x3 plus a bilinear term","expr":"sin(x0 + x1)*exp(-0.2*(x2 - x3)**2) + 0.1*x0*x2"},
+{"name":"bilinear_sum_radial_decay","description":"Sum of two bilinear products with a radial Gaussian decay over all variables","expr":"(x0*x1 + x2*x3)*exp(-0.05*(x0**2 + x1**2 + x2**2 + x3**2))"},
+{"name":"fast_sine_laplace_envelope","description":"Fast sine in x0 with Laplace-type envelope in x1 scaled by x2, plus cosine of a product","expr":"sin(3*x0)*exp(-abs(x1))*x2 + cos(x3*x1)"},
+{"name":"cosine_product_decay_linear","description":"Linear in x0 times cosine of a product, decaying in |x3|","expr":"x0*cos(x1*x2)*exp(-0.3*abs(x3))"},
+{"name":"triple_product_sine_rational","description":"Sine of a triple product damped rationally in x3 with a cosine-modulated correction","expr":"sin(x0*x1*x2)/(1 + x3**2) + 0.2*x3*cos(x0)"},
+{"name":"branching_gaussian_waves","description":"Branch on sign of x3 selecting between two Gaussian-damped oscillatory products","expr":"x0*sin(x1)*exp(-x2**2/3) if x3 > 0 else x1*cos(x0*x2)*exp(-x3**2/3)"},
+{"name":"laplace_decay_phase_wave_with_cubic_mix","description":"Sine with product phase and shift, decaying in |x0|, plus a small triple product","expr":"exp(-0.5*abs(x0))*sin(x1*x2 + x3) + 0.1*x0*x1*x2"},
+{"name":"saturated_cosine_sine_product","description":"cos(2x0) times sine of x1*x3 scaled by a saturating x2 factor","expr":"cos(2*x0)*sin(x1*x3)*x2/(1 + abs(x2))"},
+{"name":"tanh_product_gaussian_cosine","description":"tanh of x0*x1 times Gaussian in x2 and a cosine of x3*x0","expr":"tanh(x0*x1)*exp(-0.1*x2**2)*cos(x3*x0)"},
+{"name":"twin_sine_products_with_decay","description":"Product of two sines with product arguments, Gaussian damped in x0, plus bilinear term","expr":"sin(x0*x1)*sin(x2*x3)*exp(-0.05*x0**2) + 0.1*x1*x2"},
+{"name":"bilinear_decay_cosine_shift","description":"Bilinear x0*x1 times decay in |x2*x3| and a cosine of x0+x2","expr":"x0*x1*exp(-abs(x2*x3)/2)*cos(x0 + x2)"}
+]}

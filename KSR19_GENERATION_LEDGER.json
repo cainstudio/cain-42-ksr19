@@ -1,0 +1,219 @@
+{
+  "schema": "cain42.ksr19.generations.v1",
+  "lineage": [
+    {
+      "gen": 1,
+      "phi": {
+        "diag": 0.5,
+        "p": 4,
+        "eta": 2,
+        "gate": 1.0,
+        "ncand": 16,
+        "cycles": 1,
+        "select": "halving"
+      },
+      "stage_a": [
+        {
+          "phi": {
+            "diag": 0.25,
+            "p": 4,
+            "eta": 2,
+            "gate": 1.0,
+            "ncand": 16,
+            "cycles": 1,
+            "select": "halving"
+          },
+          "dev_mean": 0.43910652825643276
+        },
+        {
+          "phi": {
+            "diag": 0.0,
+            "p": 4,
+            "eta": 2,
+            "gate": 1.0,
+            "ncand": 16,
+            "cycles": 1,
+            "select": "halving"
+          },
+          "dev_mean": 0.2773711029943184
+        },
+        {
+          "phi": {
+            "diag": 0.25,
+            "p": 4,
+            "eta": 2,
+            "gate": 1.0,
+            "ncand": 24,
+            "cycles": 1,
+            "select": "halving"
+          },
+          "dev_mean": 0.42608450671820647
+        },
+        {
+          "phi": {
+            "diag": 0.5,
+            "p": 4,
+            "eta": 2,
+            "gate": 1.0,
+            "ncand": 16,
+            "cycles": 1,
+            "select": "halving"
+          },
+          "dev_mean": 0.608587859288046
+        },
+        {
+          "phi": {
+            "diag": 0.25,
+            "p": 4,
+            "eta": 3,
+            "gate": 1.0,
+            "ncand": 16,
+            "cycles": 1,
+            "select": "halving"
+          },
+          "dev_mean": 0.4436163249296603
+        }
+      ]
+    },
+    {
+      "gen": 2,
+      "phi": {
+        "diag": 0.5,
+        "p": 4,
+        "eta": 2,
+        "gate": 1.0,
+        "ncand": 16,
+        "cycles": 1,
+        "select": "halving"
+      },
+      "meta_step": {
+        "used": 68,
+        "candidates": 8,
+        "winner": {
+          "diag": 0.5,
+          "p": 2,
+          "eta": 2,
+          "gate": 1.0,
+          "ncand": 16,
+          "cycles": 1,
+          "select": "halving"
+        },
+        "dev_diff": 0.046096244762775185,
+        "t": 0.48383453442900953,
+        "promoted": false
+      }
+    },
+    {
+      "gen": 3,
+      "phi": {
+        "diag": 0.5,
+        "p": 4,
+        "eta": 2,
+        "gate": 1.0,
+        "ncand": 16,
+        "cycles": 1,
+        "select": "halving"
+      },
+      "meta_step": {
+        "used": 68,
+        "candidates": 8,
+        "winner": {
+          "diag": 0.5,
+          "p": 4,
+          "eta": 2,
+          "gate": 1.0,
+          "ncand": 16,
+          "cycles": 2,
+          "select": "halving"
+        },
+        "dev_diff": 0.05905780465628346,
+        "t": 0.7999504744350879,
+        "promoted": false
+      }
+    },
+    {
+      "gen": 4,
+      "phi": {
+        "diag": 0.5,
+        "p": 4,
+        "eta": 2,
+        "gate": 1.0,
+        "ncand": 16,
+        "cycles": 1,
+        "select": "halving"
+      },
+      "meta_step": {
+        "used": 68,
+        "candidates": 8,
+        "winner": {
+          "diag": 0.5,
+          "p": 4,
+          "eta": 2,
+          "gate": 0.0,
+          "ncand": 16,
+          "cycles": 1,
+          "select": "halving"
+        },
+        "dev_diff": 0.0,
+        "t": 0.0,
+        "promoted": false
+      }
+    },
+    {
+      "gen": 5,
+      "phi": {
+        "diag": 0.5,
+        "p": 4,
+        "eta": 2,
+        "gate": 1.0,
+        "ncand": 16,
+        "cycles": 1,
+        "select": "halving"
+      },
+      "meta_step": {
+        "used": 68,
+        "candidates": 8,
+        "winner": {
+          "diag": 0.5,
+          "p": 4,
+          "eta": 2,
+          "gate": 0.0,
+          "ncand": 16,
+          "cycles": 1,
+          "select": "halving"
+        },
+        "dev_diff": 0.0,
+        "t": 0.0,
+        "promoted": false
+      }
+    },
+    {
+      "gen": 6,
+      "phi": {
+        "diag": 0.5,
+        "p": 4,
+        "eta": 2,
+        "gate": 1.0,
+        "ncand": 16,
+        "cycles": 1,
+        "select": "halving"
+      },
+      "meta_step": {
+        "used": 68,
+        "candidates": 8,
+        "winner": {
+          "diag": 0.5,
+          "p": 4,
+          "eta": 2,
+          "gate": 1.0,
+          "ncand": 8,
+          "cycles": 1,
+          "select": "halving"
+        },
+        "dev_diff": 0.02698581455519389,
+        "t": 0.610358156473338,
+        "promoted": false
+      }
+    }
+  ]
+}

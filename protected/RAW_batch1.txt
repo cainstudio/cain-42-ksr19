@@ -1,0 +1,22 @@
+{"tasks":[
+{"name":"damped_phase_oscillation","description":"Exponentially damped cosine with phase shift and amplitude modulation","expr":"exp(-0.4*abs(x0))*cos(2*x1 + x2)*(1 + 0.2*x3)"},
+{"name":"soft_lennard_jones","description":"Softened Lennard-Jones potential in 2D separation plus a bilinear coupling","expr":"4*((0.5 + x0**2 + x1**2)**-6 - (0.5 + x0**2 + x1**2)**-3) + 0.2*x2*x3"},
+{"name":"screened_coulomb","description":"Screened Coulomb interaction between two charges with softened distance","expr":"x0*x1*exp(-abs(x2))/(0.5 + x2**2 + x3**2)"},
+{"name":"pendulum_energy_driven","description":"Pendulum-like energy with kinetic term, cosine potential and driven coupling","expr":"0.5*x0**2 - 4*cos(x1) + 0.3*x2*x3*sin(x1)"},
+{"name":"quadratic_drag_force","description":"Quadratic drag with variable coefficient plus a position-dependent driving force","expr":"-(0.5*x1 + 0.1*x2*x2)*x0*abs(x0) + x3*cos(x0)"},
+{"name":"hardening_spring_energy","description":"Anharmonic spring potential with temperature-like stiffening and coupling term","expr":"0.5*x0**2 + 0.05*x0**4*(1 + tanh(x1)) + x2*x3*sin(x0)"},
+{"name":"driven_resonance_amplitude","description":"Driven damped oscillator amplitude near resonance, scaled by a gain","expr":"x0/sqrt((1 - x1**2/4)**2 + (0.4*x2)**2 + 0.05)*(1 + 0.1*x3)"},
+{"name":"relativistic_kinetic_energy","description":"Relativistic kinetic energy from two momentum components with mass-like scaling","expr":"(sqrt(1 + x0**2 + x1**2) - 1)*(1 + 0.1*x2) + 0.2*x2*x3"},
+{"name":"softened_gravity_potential","description":"Softened gravitational potential between two masses","expr":"-x0*x1/sqrt(0.2 + x2**2 + x3**2)"},
+{"name":"coupled_oscillator_energy","description":"Energy of two coupled oscillators with modulated kinetic term","expr":"0.5*(x0 - x1)**2 + 0.5*x2**2*(1 + 0.3*sin(x0)) + 0.5*x3**2"},
+{"name":"lorentz_force_component","description":"Lorentz-force-like component with angular dependence and cross coupling","expr":"x0*x1*sin(x2) + 0.3*x0*x3*cos(x1*x2)"},
+{"name":"moving_wave_packet","description":"Gaussian wave packet envelope drifting with x2 and widening with x3, times a carrier wave","expr":"exp(-(x0 - 0.5*x2)**2/(1 + 0.3*x3**2))*cos(3*x0 - x1)"},
+{"name":"coulomb_plus_viscous_friction","description":"Smoothed Coulomb friction on sign of velocity plus viscous term","expr":"-(0.5 + 0.2*abs(x2))*tanh(5*x0)*abs(x1) - 0.3*x0*x3"},
+{"name":"diffusion_kernel_modulated","description":"Gaussian diffusion kernel with growing width, modulated by a cosine and offset","expr":"exp(-x0**2/(0.5 + abs(x1)))/sqrt(0.5 + abs(x1))*cos(x2) + 0.1*x3"},
+{"name":"planck_like_spectrum","description":"Planck-like spectral shape with temperature scale and a small linear offset","expr":"abs(x0)**3/(exp(abs(x0)/(0.5 + abs(x1))) - 1 + 0.1) + 0.1*x2*x3"},
+{"name":"center_of_mass_velocity","description":"Center-of-mass velocity of two bodies with masses 1+x0^2 and 1+x2^2","expr":"((1 + x0**2)*x1 + (1 + x2**2)*x3)/(2 + x0**2 + x2**2)"},
+{"name":"torque_with_saturation","description":"Torque x0*sin(x1) that decays beyond a threshold in x2, plus quadratic perturbation","expr":"(x0*sin(x1) if abs(x2) < 1.5 else x0*sin(x1)*exp(-(abs(x2) - 1.5))) + 0.2*x3*x0**2"},
+{"name":"tunneling_transmission","description":"Barrier tunneling-like exponential decay with oscillatory modulation","expr":"exp(-abs(x0)*sqrt(1 + x1**2))*(1 + 0.5*sin(3*x2)) + 0.1*x3**2"},
+{"name":"van_der_pol_acceleration","description":"Van der Pol-like nonlinear damping term with restoring force and small oscillatory drive","expr":"0.3*x2*(1 - x0**2)*x1 - x0 + 0.2*sin(x3)"},
+{"name":"arrhenius_rate_mix","description":"Arrhenius-type activation factor times amplitude plus saturating coupling","expr":"x0*exp(-2/(0.5 + x1**2)) + tanh(x2)*x3"}
+]}

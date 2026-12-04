@@ -1,0 +1,22 @@
+{"tasks":[
+{"name":"deadzone_gain","description":"Dead-zone of x0 (zero in [-1,1], linear outside) scaled by x1, plus an oscillating coupling of x2 and x3","expr":"((x0 - 1 if x0 > 1 else (x0 + 1 if x0 < -1 else 0.0)) * x1) + 0.5*sin(x2*x3)"},
+{"name":"clipped_product_cos","description":"Product x0*x1 hard-clipped to [-1,1], modulated by cos(x2), plus a quadratic in x3","expr":"max(-1.0, min(1.0, x0*x1)) * cos(x2) + 0.2*x3**2"},
+{"name":"three_regime_x0","description":"Three regimes selected by x0 thresholds at -1 and 1, each with a different mix of the other variables","expr":"(x1*x2 if x0 > 1 else (x3**2 - x1 if x0 > -1 else tanh(2*x2)*x3))"},
+{"name":"softsign_gate_sum","description":"Softsign-saturated x0 multiplying x1, plus a tanh-saturated x2 times x3","expr":"x0/(1 + abs(x0))*x1 + tanh(2*x2)*x3"},
+{"name":"relu_pair_product","description":"Product of two ReLU units, one on x0+x1 and one on x2-x3","expr":"max(0.0, x0 + x1) * max(0.0, x2 - x3)"},
+{"name":"leaky_relu_product","description":"Product of leaky ReLUs of x0 and x1 plus sinusoid of x2+x3","expr":"(x0 if x0 > 0 else 0.1*x0) * (x1 if x1 > 0 else 0.1*x1) + sin(x2 + x3)"},
+{"name":"floor_product_tanh","description":"Staircase of the product x0*x1 plus a saturating interaction of x2 and x3","expr":"floor(x0*x1) + 0.5*tanh(x2*x3)"},
+{"name":"huber_diff_regime","description":"Huber-type loss of x0-x1 (quadratic inside |d|<1, linear outside) plus a saturating x3 term weighted by x2","expr":"(0.5*(x0 - x1)**2 if abs(x0 - x1) < 1 else abs(x0 - x1) - 0.5) + 0.2*x2*tanh(x3)"},
+{"name":"sigmoid_blend","description":"Logistic gate on x0-x1 smoothly blending between x2 and x3","expr":"x2/(1 + exp(-4*(x0 - x1))) + x3*(1 - 1/(1 + exp(-4*(x0 - x1))))"},
+{"name":"radial_disc_switch","description":"Inside a disc of radius 2 in (x0,x1) a Gaussian-weighted x2, outside an oscillating x3 term","expr":"(x2*exp(-x0**2) if x0**2 + x1**2 < 4 else 0.5*x3*cos(x0*x1))"},
+{"name":"triangle_wave_mod","description":"Triangle wave of x0 (period 2) times x1, plus a bounded rational coupling of x2 and x3","expr":"abs(x0 - 2*floor(x0/2) - 1)*x1 + x2*x3/(1 + x3**2)"},
+{"name":"nested_clamp_square","description":"x0 clamped to [-1,1.5] times x1, plus squared lower-bounded min of x2 and x3","expr":"min(max(x0, -1.0), 1.5)*x1 + max(min(x2, x3), -0.5)**2"},
+{"name":"saturating_pair_gate","description":"Double-saturated product tanh term plus a steep sigmoid-like switch on x2 scaling x3 squared","expr":"2*tanh(x0*x1/2) + 0.5*tanh(3*(x2 - 1))*x3**2"},
+{"name":"power_law_regime","description":"Fractional power of |x0| when x1 positive, otherwise a root of |x0|+x2^2, plus linear x3","expr":"(abs(x0)**1.5 if x1 > 0 else sqrt(abs(x0) + x2*x2)) + 0.3*x3"},
+{"name":"quantized_level_tanh","description":"Capped staircase of |x0| multiplying tanh(x1), plus bilinear x2*x3","expr":"min(floor(2*abs(x0)), 3.0)*tanh(x1) + 0.2*x2*x3"},
+{"name":"signed_saturation_growth","description":"Exponentially saturating magnitude of x0*x1 with sign set by x2, plus linear x3 term","expr":"3*(1 - exp(-abs(x0*x1)/2))*(1 if x2 > 0 else -1) + 0.4*x3"},
+{"name":"band_window_switch","description":"Inside the band |x0-x1|<1 the product x2*x3, otherwise a different mix; plus linear x0","expr":"(x2*x3 if abs(x0 - x1) < 1 else 0.5*x2 - sin(x3)) + 0.3*x0"},
+{"name":"triple_min_cos","description":"Minimum of three competing caps (x0^2, |x1|+1, 4+x2) modulated by cos(x3)","expr":"min(x0*x0, abs(x1) + 1, 4 + x2) * cos(x3)"},
+{"name":"ordered_three_zone","description":"Zones by x0 relative to x1 (above by 1, below by 1, or between) selecting x2, x3 or their mean, scaled by a saturating gain in x0","expr":"(x2 if x0 > x1 + 1 else (x3 if x0 < x1 - 1 else 0.5*(x2 + x3))) * (1 + tanh(x0))"},
+{"name":"capped_energy_switch","description":"Saturated quadratic energy of x0,x1 capped at 5 minus a thresholded sinusoid on x2 gated by sign of x3","expr":"min(x0*x0 + x1*x1, 5.0) - (sin(x2)*x3 if x3 > 0 else 0.3*abs(x2))"}
+]}

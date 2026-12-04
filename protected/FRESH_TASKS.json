@@ -1,0 +1,487 @@
+{
+  "model": "claude-sonnet-5-5",
+  "rejected": [],
+  "schema": "cain42.ksr19.fresh-bank.v1",
+  "tasks": [
+    {
+      "batch": 1,
+      "description": "Exponentially damped cosine with phase shift and amplitude modulation",
+      "expr": "exp(-0.4*abs(x0))*cos(2*x1 + x2)*(1 + 0.2*x3)",
+      "linear_r2": 0.00903,
+      "live_vars": 4,
+      "name": "damped_phase_oscillation",
+      "source_hash": "a3d1750bbc759c98",
+      "variance": 0.197013
+    },
+    {
+      "batch": 1,
+      "description": "Softened Lennard-Jones potential in 2D separation plus a bilinear coupling",
+      "expr": "4*((0.5 + x0**2 + x1**2)**-6 - (0.5 + x0**2 + x1**2)**-3) + 0.2*x2*x3",
+      "linear_r2": 0.001914,
+      "live_vars": 4,
+      "name": "soft_lennard_jones",
+      "source_hash": "cbe59e119072b06e",
+      "variance": 286.363062
+    },
+    {
+      "batch": 1,
+      "description": "Screened Coulomb interaction between two charges with softened distance",
+      "expr": "x0*x1*exp(-abs(x2))/(0.5 + x2**2 + x3**2)",
+      "linear_r2": 0.038437,
+      "live_vars": 4,
+      "name": "screened_coulomb",
+      "source_hash": "3df9a2c67337a89b",
+      "variance": 0.548274
+    },
+    {
+      "batch": 1,
+      "description": "Pendulum-like energy with kinetic term, cosine potential and driven coupling",
+      "expr": "0.5*x0**2 - 4*cos(x1) + 0.3*x2*x3*sin(x1)",
+      "linear_r2": 0.013595,
+      "live_vars": 4,
+      "name": "pendulum_energy_driven",
+      "source_hash": "7caf91ba8f977d7d",
+      "variance": 10.207527
+    },
+    {
+      "batch": 1,
+      "description": "Quadratic drag with variable coefficient plus a position-dependent driving force",
+      "expr": "-(0.5*x1 + 0.1*x2*x2)*x0*abs(x0) + x3*cos(x0)",
+      "linear_r2": 0.139675,
+      "live_vars": 4,
+      "name": "quadratic_drag_force",
+      "source_hash": "1c76bbfd3eaedb00",
+      "variance": 17.863187
+    },
+    {
+      "batch": 1,
+      "description": "Anharmonic spring potential with temperature-like stiffening and coupling term",
+      "expr": "0.5*x0**2 + 0.05*x0**4*(1 + tanh(x1)) + x2*x3*sin(x0)",
+      "linear_r2": 0.060128,
+      "live_vars": 4,
+      "name": "hardening_spring_energy",
+      "source_hash": "918b624ce485894f",
+      "variance": 11.850252
+    },
+    {
+      "batch": 1,
+      "description": "Driven damped oscillator amplitude near resonance, scaled by a gain",
+      "expr": "x0/sqrt((1 - x1**2/4)**2 + (0.4*x2)**2 + 0.05)*(1 + 0.1*x3)",
+      "linear_r2": 0.786176,
+      "live_vars": 4,
+      "name": "driven_resonance_amplitude",
+      "source_hash": "acd9117259a96662",
+      "variance": 5.48557
+    },
+    {
+      "batch": 1,
+      "description": "Relativistic kinetic energy from two momentum components with mass-like scaling",
+      "expr": "(sqrt(1 + x0**2 + x1**2) - 1)*(1 + 0.1*x2) + 0.2*x2*x3",
+      "linear_r2": 0.077435,
+      "live_vars": 4,
+      "name": "relativistic_kinetic_energy",
+      "source_hash": "67ab76923b492ab7",
+      "variance": 1.088501
+    },
+    {
+      "batch": 1,
+      "description": "Softened gravitational potential between two masses",
+      "expr": "-x0*x1/sqrt(0.2 + x2**2 + x3**2)",
+      "linear_r2": 0.026264,
+      "live_vars": 4,
+      "name": "softened_gravity_potential",
+      "source_hash": "45a8864c9ab9278d",
+      "variance": 1.75835
+    },
+    {
+      "batch": 1,
+      "description": "Energy of two coupled oscillators with modulated kinetic term",
+      "expr": "0.5*(x0 - x1)**2 + 0.5*x2**2*(1 + 0.3*sin(x0)) + 0.5*x3**2",
+      "linear_r2": 0.029059,
+      "live_vars": 4,
+      "name": "coupled_oscillator_energy",
+      "source_hash": "7868e1c77997325e",
+      "variance": 17.545801
+    },
+    {
+      "batch": 1,
+      "description": "Lorentz-force-like component with angular dependence and cross coupling",
+      "expr": "x0*x1*sin(x2) + 0.3*x0*x3*cos(x1*x2)",
+      "linear_r2": 0.006669,
+      "live_vars": 4,
+      "name": "lorentz_force_component",
+      "source_hash": "58bbc5136211c596",
+      "variance": 5.338084
+    },
+    {
+      "batch": 1,
+      "description": "Gaussian wave packet envelope drifting with x2 and widening with x3, times a carrier wave",
+      "expr": "exp(-(x0 - 0.5*x2)**2/(1 + 0.3*x3**2))*cos(3*x0 - x1)",
+      "linear_r2": 0.011869,
+      "live_vars": 3,
+      "name": "moving_wave_packet",
+      "source_hash": "a51ce5ff520c228c",
+      "variance": 0.163583
+    },
+    {
+      "batch": 1,
+      "description": "Smoothed Coulomb friction on sign of velocity plus viscous term",
+      "expr": "-(0.5 + 0.2*abs(x2))*tanh(5*x0)*abs(x1) - 0.3*x0*x3",
+      "linear_r2": 0.419544,
+      "live_vars": 4,
+      "name": "coulomb_plus_viscous_friction",
+      "source_hash": "b362a05439c82cf6",
+      "variance": 2.691416
+    },
+    {
+      "batch": 1,
+      "description": "Gaussian diffusion kernel with growing width, modulated by a cosine and offset",
+      "expr": "exp(-x0**2/(0.5 + abs(x1)))/sqrt(0.5 + abs(x1))*cos(x2) + 0.1*x3",
+      "linear_r2": 0.263609,
+      "live_vars": 4,
+      "name": "diffusion_kernel_modulated",
+      "source_hash": "a07cf99815a27810",
+      "variance": 0.11001
+    },
+    {
+      "batch": 1,
+      "description": "Planck-like spectral shape with temperature scale and a small linear offset",
+      "expr": "abs(x0)**3/(exp(abs(x0)/(0.5 + abs(x1))) - 1 + 0.1) + 0.1*x2*x3",
+      "linear_r2": 0.024962,
+      "live_vars": 4,
+      "name": "planck_like_spectrum",
+      "source_hash": "4f1e6e926b93dc09",
+      "variance": 13.287554
+    },
+    {
+      "batch": 1,
+      "description": "Center-of-mass velocity of two bodies with masses 1+x0^2 and 1+x2^2",
+      "expr": "((1 + x0**2)*x1 + (1 + x2**2)*x3)/(2 + x0**2 + x2**2)",
+      "linear_r2": 0.885397,
+      "live_vars": 4,
+      "name": "center_of_mass_velocity",
+      "source_hash": "9ff13386933e8fb7",
+      "variance": 1.740319
+    },
+    {
+      "batch": 2,
+      "description": "Dead-zone of x0 (zero in [-1,1], linear outside) scaled by x1, plus an oscillating coupling of x2 and x3",
+      "expr": "((x0 - 1 if x0 > 1 else (x0 + 1 if x0 < -1 else 0.0)) * x1) + 0.5*sin(x2*x3)",
+      "linear_r2": 0.008006,
+      "live_vars": 2,
+      "name": "deadzone_gain",
+      "source_hash": "6e40588b608d47b7",
+      "variance": 3.71859
+    },
+    {
+      "batch": 2,
+      "description": "Product x0*x1 hard-clipped to [-1,1], modulated by cos(x2), plus a quadratic in x3",
+      "expr": "max(-1.0, min(1.0, x0*x1)) * cos(x2) + 0.2*x3**2",
+      "linear_r2": 0.026821,
+      "live_vars": 4,
+      "name": "clipped_product_cos",
+      "source_hash": "a26e0afa075b4ec6",
+      "variance": 0.61256
+    },
+    {
+      "batch": 2,
+      "description": "Three regimes selected by x0 thresholds at -1 and 1, each with a different mix of the other variables",
+      "expr": "(x1*x2 if x0 > 1 else (x3**2 - x1 if x0 > -1 else tanh(2*x2)*x3))",
+      "linear_r2": 0.054178,
+      "live_vars": 2,
+      "name": "three_regime_x0",
+      "source_hash": "bd10fc4675442151",
+      "variance": 9.711504
+    },
+    {
+      "batch": 2,
+      "description": "Softsign-saturated x0 multiplying x1, plus a tanh-saturated x2 times x3",
+      "expr": "x0/(1 + abs(x0))*x1 + tanh(2*x2)*x3",
+      "linear_r2": 0.055142,
+      "live_vars": 4,
+      "name": "softsign_gate_sum",
+      "source_hash": "77c6e870ddea3530",
+      "variance": 3.407721
+    },
+    {
+      "batch": 2,
+      "description": "Product of two ReLU units, one on x0+x1 and one on x2-x3",
+      "expr": "max(0.0, x0 + x1) * max(0.0, x2 - x3)",
+      "linear_r2": 0.338449,
+      "live_vars": 2,
+      "name": "relu_pair_product",
+      "source_hash": "bb27f14c59dd161a",
+      "variance": 6.169902
+    },
+    {
+      "batch": 2,
+      "description": "Product of leaky ReLUs of x0 and x1 plus sinusoid of x2+x3",
+      "expr": "(x0 if x0 > 0 else 0.1*x0) * (x1 if x1 > 0 else 0.1*x1) + sin(x2 + x3)",
+      "linear_r2": 0.282631,
+      "live_vars": 4,
+      "name": "leaky_relu_product",
+      "source_hash": "227863144735c16c",
+      "variance": 1.763757
+    },
+    {
+      "batch": 2,
+      "description": "Staircase of the product x0*x1 plus a saturating interaction of x2 and x3",
+      "expr": "floor(x0*x1) + 0.5*tanh(x2*x3)",
+      "linear_r2": 0.050115,
+      "live_vars": 2,
+      "name": "floor_product_tanh",
+      "source_hash": "5cb48d2266677cee",
+      "variance": 10.424638
+    },
+    {
+      "batch": 2,
+      "description": "Huber-type loss of x0-x1 (quadratic inside |d|<1, linear outside) plus a saturating x3 term weighted by x2",
+      "expr": "(0.5*(x0 - x1)**2 if abs(x0 - x1) < 1 else abs(x0 - x1) - 0.5) + 0.2*x2*tanh(x3)",
+      "linear_r2": 0.007554,
+      "live_vars": 4,
+      "name": "huber_diff_regime",
+      "source_hash": "8ce444e113efe2e9",
+      "variance": 1.818027
+    },
+    {
+      "batch": 2,
+      "description": "Logistic gate on x0-x1 smoothly blending between x2 and x3",
+      "expr": "x2/(1 + exp(-4*(x0 - x1))) + x3*(1 - 1/(1 + exp(-4*(x0 - x1))))",
+      "linear_r2": 0.54077,
+      "live_vars": 4,
+      "name": "sigmoid_blend",
+      "source_hash": "c416efea7511e3ad",
+      "variance": 2.902624
+    },
+    {
+      "batch": 2,
+      "description": "Inside a disc of radius 2 in (x0,x1) a Gaussian-weighted x2, outside an oscillating x3 term",
+      "expr": "(x2*exp(-x0**2) if x0**2 + x1**2 < 4 else 0.5*x3*cos(x0*x1))",
+      "linear_r2": 0.197578,
+      "live_vars": 2,
+      "name": "radial_disc_switch",
+      "source_hash": "3c0d606025f32f39",
+      "variance": 0.540701
+    },
+    {
+      "batch": 2,
+      "description": "Triangle wave of x0 (period 2) times x1, plus a bounded rational coupling of x2 and x3",
+      "expr": "abs(x0 - 2*floor(x0/2) - 1)*x1 + x2*x3/(1 + x3**2)",
+      "linear_r2": 0.550977,
+      "live_vars": 4,
+      "name": "triangle_wave_mod",
+      "source_hash": "9e92125c2eaa31a2",
+      "variance": 1.651205
+    },
+    {
+      "batch": 2,
+      "description": "x0 clamped to [-1,1.5] times x1, plus squared lower-bounded min of x2 and x3",
+      "expr": "min(max(x0, -1.0), 1.5)*x1 + max(min(x2, x3), -0.5)**2",
+      "linear_r2": 0.181261,
+      "live_vars": 3,
+      "name": "nested_clamp_square",
+      "source_hash": "f323bb53df15948b",
+      "variance": 4.722936
+    },
+    {
+      "batch": 2,
+      "description": "Double-saturated product tanh term plus a steep sigmoid-like switch on x2 scaling x3 squared",
+      "expr": "2*tanh(x0*x1/2) + 0.5*tanh(3*(x2 - 1))*x3**2",
+      "linear_r2": 0.23891,
+      "live_vars": 4,
+      "name": "saturating_pair_gate",
+      "source_hash": "c75eee5d5be95d3e",
+      "variance": 5.0395
+    },
+    {
+      "batch": 2,
+      "description": "Fractional power of |x0| when x1 positive, otherwise a root of |x0|+x2^2, plus linear x3",
+      "expr": "(abs(x0)**1.5 if x1 > 0 else sqrt(abs(x0) + x2*x2)) + 0.3*x3",
+      "linear_r2": 0.116572,
+      "live_vars": 3,
+      "name": "power_law_regime",
+      "source_hash": "86eedbdfb261fe26",
+      "variance": 1.661821
+    },
+    {
+      "batch": 2,
+      "description": "Capped staircase of |x0| multiplying tanh(x1), plus bilinear x2*x3",
+      "expr": "min(floor(2*abs(x0)), 3.0)*tanh(x1) + 0.2*x2*x3",
+      "linear_r2": 0.610829,
+      "live_vars": 3,
+      "name": "quantized_level_tanh",
+      "source_hash": "199949ff66cb162e",
+      "variance": 3.89393
+    },
+    {
+      "batch": 2,
+      "description": "Exponentially saturating magnitude of x0*x1 with sign set by x2, plus linear x3 term",
+      "expr": "3*(1 - exp(-abs(x0*x1)/2))*(1 if x2 > 0 else -1) + 0.4*x3",
+      "linear_r2": 0.624905,
+      "live_vars": 3,
+      "name": "signed_saturation_growth",
+      "source_hash": "7df67884456cae3d",
+      "variance": 4.011397
+    },
+    {
+      "batch": 3,
+      "description": "Sine of a product gated by a Gaussian in x2, plus a cosine-modulated linear term",
+      "expr": "sin(x0*x1)*exp(-0.5*x2**2) + 0.3*x3*cos(x0)",
+      "linear_r2": 0.048112,
+      "live_vars": 4,
+      "name": "gaussian_gated_sine_product",
+      "source_hash": "abb2130b76052df4",
+      "variance": 0.245752
+    },
+    {
+      "batch": 3,
+      "description": "Cosine with product phase and exponential decay in |x3|",
+      "expr": "cos(x0 + x1*x2)*exp(-abs(x3)/2)",
+      "linear_r2": 0.01618,
+      "live_vars": 4,
+      "name": "phase_shifted_cosine_decay",
+      "source_hash": "ce935422bc8adc41",
+      "variance": 0.157723
+    },
+    {
+      "batch": 3,
+      "description": "Linear in x0 times sine of a product, damped by a rational factor in x3",
+      "expr": "x0*sin(x1*x2)/(1 + x3**2)",
+      "linear_r2": 0.007055,
+      "live_vars": 4,
+      "name": "rational_damped_sine_product",
+      "source_hash": "26f96d6d716a3445",
+      "variance": 0.350073
+    },
+    {
+      "batch": 3,
+      "description": "Gaussian decay in the squared product x0*x1 times a sine of a mixed phase",
+      "expr": "exp(-0.1*(x0*x1)**2)*sin(2*x2 + x3)",
+      "linear_r2": 0.007794,
+      "live_vars": 4,
+      "name": "product_squared_gaussian_wave",
+      "source_hash": "9283ff078b86b74c",
+      "variance": 0.278977
+    },
+    {
+      "batch": 3,
+      "description": "Product of sine and cosine times a saturating x2*x3 term",
+      "expr": "sin(x0)*cos(x1)*x2*x3/(1 + abs(x2*x3))",
+      "linear_r2": 0.01525,
+      "live_vars": 4,
+      "name": "saturating_trig_product",
+      "source_hash": "079a25ee1239e998",
+      "variance": 0.092819
+    },
+    {
+      "batch": 3,
+      "description": "Cosine in x2 with envelope decaying in |x0*x1| plus a sine-modulated linear term",
+      "expr": "exp(-abs(x0*x1)/3)*cos(3*x2) + 0.2*x3*sin(x0)",
+      "linear_r2": 0.010902,
+      "live_vars": 4,
+      "name": "decaying_cosine_with_side_wave",
+      "source_hash": "b0934374059fa592",
+      "variance": 0.238776
+    },
+    {
+      "batch": 3,
+      "description": "tanh of a product gating a sine of a sum, plus a bilinear drift",
+      "expr": "tanh(x0*x3)*sin(x1 + x2) + 0.1*x0*x1",
+      "linear_r2": 0.022871,
+      "live_vars": 4,
+      "name": "tanh_gated_sine_sum",
+      "source_hash": "1f07b4a44e92b7db",
+      "variance": 0.436769
+    },
+    {
+      "batch": 3,
+      "description": "Linear in x0 with Gaussian envelope in x1 and a sine of a product frequency",
+      "expr": "x0*exp(-x1**2/2)*sin(2*x2*x3)",
+      "linear_r2": 0.024071,
+      "live_vars": 4,
+      "name": "gaussian_envelope_fast_sine",
+      "source_hash": "e36044fbb694a7a2",
+      "variance": 0.376547
+    },
+    {
+      "batch": 3,
+      "description": "Two cosines with product phases, weakly damped by x0",
+      "expr": "cos(x0*x1)*cos(x2*x3)/(1 + 0.1*x0**2)",
+      "linear_r2": 0.025227,
+      "live_vars": 4,
+      "name": "double_cosine_product_phase",
+      "source_hash": "4f7a5810f801b47c",
+      "variance": 0.217135
+    },
+    {
+      "batch": 3,
+      "description": "Sine of a sum times Gaussian in the difference x2-x3 plus a bilinear term",
+      "expr": "sin(x0 + x1)*exp(-0.2*(x2 - x3)**2) + 0.1*x0*x2",
+      "linear_r2": 0.009177,
+      "live_vars": 4,
+      "name": "sine_sum_difference_gaussian",
+      "source_hash": "2e376887b89a99e0",
+      "variance": 0.288963
+    },
+    {
+      "batch": 3,
+      "description": "Sum of two bilinear products with a radial Gaussian decay over all variables",
+      "expr": "(x0*x1 + x2*x3)*exp(-0.05*(x0**2 + x1**2 + x2**2 + x3**2))",
+      "linear_r2": 0.017119,
+      "live_vars": 4,
+      "name": "bilinear_sum_radial_decay",
+      "source_hash": "c2f226454cd53425",
+      "variance": 3.932928
+    },
+    {
+      "batch": 3,
+      "description": "Fast sine in x0 with Laplace-type envelope in x1 scaled by x2, plus cosine of a product",
+      "expr": "sin(3*x0)*exp(-abs(x1))*x2 + cos(x3*x1)",
+      "linear_r2": 0.024909,
+      "live_vars": 4,
+      "name": "fast_sine_laplace_envelope",
+      "source_hash": "de1df1ec2a701892",
+      "variance": 0.709637
+    },
+    {
+      "batch": 3,
+      "description": "Linear in x0 times cosine of a product, decaying in |x3|",
+      "expr": "x0*cos(x1*x2)*exp(-0.3*abs(x3))",
+      "linear_r2": 0.085234,
+      "live_vars": 4,
+      "name": "cosine_product_decay_linear",
+      "source_hash": "be4ead04abb89268",
+      "variance": 0.787026
+    },
+    {
+      "batch": 3,
+      "description": "Sine of a triple product damped rationally in x3 with a cosine-modulated correction",
+      "expr": "sin(x0*x1*x2)/(1 + x3**2) + 0.2*x3*cos(x0)",
+      "linear_r2": 0.002938,
+      "live_vars": 4,
+      "name": "triple_product_sine_rational",
+      "source_hash": "2d5c9a217a274b5f",
+      "variance": 0.176948
+    },
+    {
+      "batch": 3,
+      "description": "Branch on sign of x3 selecting between two Gaussian-damped oscillatory products",
+      "expr": "x0*sin(x1)*exp(-x2**2/3) if x3 > 0 else x1*cos(x0*x2)*exp(-x3**2/3)",
+      "linear_r2": 0.038911,
+      "live_vars": 4,
+      "name": "branching_gaussian_waves",
+      "source_hash": "ccb90cd0c1661755",
+      "variance": 0.602847
+    },
+    {
+      "batch": 3,
+      "description": "Sine with product phase and shift, decaying in |x0|, plus a small triple product",
+      "expr": "exp(-0.5*abs(x0))*sin(x1*x2 + x3) + 0.1*x0*x1*x2",
+      "linear_r2": 0.005042,
+      "live_vars": 4,
+      "name": "laplace_decay_phase_wave_with_cubic_mix",
+      "source_hash": "212b3d7f1a3f6f88",
+      "variance": 0.367248
+    }
+  ]
+}

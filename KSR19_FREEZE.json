@@ -1,0 +1,18 @@
+{
+  "schema": "cain42.ksr19.freeze.v1",
+  "frozen_at": "2026-12-02T10:06:47Z",
+  "preregistration_hash": "5ac6a6d7ae15f4632486b4ffca33fee21d28fa8fb546c3d05b51cedbf6be9e10",
+  "salt_commitments": {
+    "A": "0a192902a4d07ccdd7942c7c3afa815502729fb5fc8c1874065e3b8f2729d080",
+    "B": "83ccaa3a6104a4473fe6c9660eb61a127b0363f99f9bc579789496b6653de7f3"
+  },
+  "fresh_bank_sha256": "03666dc5944d54a7ca6a4510e5508e780d905d98dc8479e12fd3e20dd72c54af",
+  "model_improver_sha256": "04d3f1a75076272ee3b40d5ee808b8d326a4a768ca775cf23920987d123f5792",
+  "engine_sha256": {
+    "engine.py": "01997acc9d3b109a7d0ce1a5e36bfb89ae3a74f7bdd9e852c2c7ed233914797e",
+    "improvers.py": "56f19f398d085566e2e7e18a934fed77ea1c77010aa816810d40cd292d2e9a16",
+    "evaluator.py": "a08d0ded1602d2a092871a156341d9ad3d0d65f51b76dbfb98f8725a01aac426",
+    "model_improver.py": "ea591ba6c2372ec0adf025760c8a88eb182a6bc62bd0ee98bb62e5e146e77ac1",
+    "run.py": "77b915c3b99cd1e2c9ea922e8550a34c35c9d52aba8ae16740e41f55f973a1be"
+  }
+}

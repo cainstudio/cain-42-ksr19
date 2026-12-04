@@ -1,0 +1,45 @@
+{
+  "schema": "cain42.ksr19.cost.v1",
+  "cap_usd": 1.5,
+  "model": "claude-sonnet-5-5",
+  "pricing": "list $2/M in, $10/M out",
+  "spent_usd": 0.14339,
+  "calls": [
+    {
+      "at": "2026-12-02T09:58:08Z",
+      "purpose": "fresh task batch 1",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2069,
+      "output_tokens": 4249,
+      "usd": 0.046628,
+      "stop_reason": "end_turn"
+    },
+    {
+      "at": "2026-12-02T09:58:34Z",
+      "purpose": "fresh task batch 2",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2076,
+      "output_tokens": 3973,
+      "usd": 0.043882,
+      "stop_reason": "end_turn"
+    },
+    {
+      "at": "2026-12-02T09:58:53Z",
+      "purpose": "fresh task batch 3",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2066,
+      "output_tokens": 2881,
+      "usd": 0.032942,
+      "stop_reason": "end_turn"
+    },
+    {
+      "at": "2026-12-02T10:02:28Z",
+      "purpose": "model-authored improver",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 1214,
+      "output_tokens": 1751,
+      "usd": 0.019938,
+      "stop_reason": "end_turn"
+    }
+  ]
+}

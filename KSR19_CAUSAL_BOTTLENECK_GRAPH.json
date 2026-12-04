@@ -1,0 +1,48 @@
+{
+  "schema": "cain42.ksr19.bottleneck-graph.v1",
+  "nodes": [
+    {
+      "id": "weight_fitting",
+      "role": "dominant cause of KSR-18 H2/H3 margin",
+      "evidence": "randfit_128 vs raw random 47/1; engine vs engine_nofit 47/1",
+      "prediction_tested": "removing fit collapses engine; adding fit to random recovers most of the gap",
+      "result": "CONFIRMED"
+    },
+    {
+      "id": "search_operator_policy",
+      "role": "secondary",
+      "evidence": "engine vs randfit_128 36/12 p=3.6e-4; vs randfit_256 30/18 p=0.056",
+      "result": "PARTIAL: real at equal candidate count, not shown at 2x candidates"
+    },
+    {
+      "id": "uncharged_compute",
+      "role": "confound",
+      "evidence": "engine ~22x wall-clock; SymPy dedup free",
+      "result": "CONFIRMED confound"
+    },
+    {
+      "id": "improver_selection_noise",
+      "role": "KSR-19 target",
+      "evidence": "tested by I0 (noisy 4-task comparisons) vs G1 (paired panels, halving, gate)",
+      "result": "see KSR19_IMPROVER_COMPARISON.json"
+    }
+  ],
+  "edges": [
+    [
+      "weight_fitting",
+      "ksr18_engine_margin"
+    ],
+    [
+      "search_operator_policy",
+      "ksr18_engine_margin"
+    ],
+    [
+      "uncharged_compute",
+      "ksr18_engine_margin"
+    ],
+    [
+      "improver_selection_noise",
+      "improver_effectiveness"
+    ]
+  ]
+}

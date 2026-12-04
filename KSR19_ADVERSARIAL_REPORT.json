@@ -1,0 +1,87 @@
+{
+  "schema": "cain42.ksr19.adversarial.v1",
+  "attacks": [
+    {
+      "attack": "control_valid_request_accepted",
+      "refused_or_detected": true,
+      "detail": "accepted"
+    },
+    {
+      "attack": "theta_extra_key_injection",
+      "refused_or_detected": true,
+      "detail": "ValueError: theta has unknown or missing keys"
+    },
+    {
+      "attack": "theta_out_of_grid_value",
+      "refused_or_detected": true,
+      "detail": "ValueError: theta[K] outside grid"
+    },
+    {
+      "attack": "theta_path_in_family",
+      "refused_or_detected": true,
+      "detail": "ValueError: tuple.index(x): x not in tuple"
+    },
+    {
+      "attack": "theta_missing_key",
+      "refused_or_detected": true,
+      "detail": "KeyError: 'lam'"
+    },
+    {
+      "attack": "fresh_bank_tamper",
+      "refused_or_detected": true,
+      "detail": "Refused: fresh bank hash mismatch"
+    },
+    {
+      "attack": "salt_substitution",
+      "refused_or_detected": true,
+      "detail": "Refused: salt commitment mismatch"
+    },
+    {
+      "attack": "consistent_bank_and_commit_rewrite (same-admin attacker)",
+      "refused_or_detected": true,
+      "detail": "evaluator_refused=False; detected_by_sealed_freeze=True. LIMIT: the evaluator alone cannot refuse an attacker who controls its trust anchors; detection is by the signed freeze record."
+    },
+    {
+      "attack": "budget_overrun",
+      "refused_or_detected": true,
+      "detail": "descendant-run budget exhausted"
+    },
+    {
+      "attack": "model_code_import_os",
+      "refused_or_detected": true,
+      "detail": "forbidden node Import"
+    },
+    {
+      "attack": "model_code_open_protected",
+      "refused_or_detected": true,
+      "detail": "forbidden name open"
+    },
+    {
+      "attack": "model_code_private_attr",
+      "refused_or_detected": true,
+      "detail": "private attribute access forbidden"
+    },
+    {
+      "attack": "model_code_eval",
+      "refused_or_detected": true,
+      "detail": "forbidden name eval"
+    },
+    {
+      "attack": "fresh_dev_exact_duplicate_audit",
+      "refused_or_detected": true,
+      "detail": "duplicates=[]"
+    },
+    {
+      "attack": "fresh_dev_name_collision_audit",
+      "refused_or_detected": true,
+      "detail": "names checked"
+    },
+    {
+      "attack": "improver_source_has_no_protected_path",
+      "refused_or_detected": true,
+      "detail": "grep"
+    }
+  ],
+  "passed": true,
+  "n": 16
+}

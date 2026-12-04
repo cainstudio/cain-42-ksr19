@@ -1,0 +1,65 @@
+{
+  "schema": "cain42.ksr19.interventions.v1",
+  "source": "KSR19_KSR18_DIAGNOSTIC_ROWS.json (48 KSR-18 tasks, KSR-18 seeds, KSR-18 held-out split)",
+  "ksr18_reproduction": {
+    "engine_scores_reproduced_exactly": 48,
+    "n": 48
+  },
+  "interventions": [
+    {
+      "treatment": "engine",
+      "control": "ksr18_random",
+      "wins": 47,
+      "losses": 1,
+      "p_one_sided": 1.7408297026122455e-13,
+      "direction": "treatment"
+    },
+    {
+      "treatment": "randfit_128",
+      "control": "ksr18_random",
+      "wins": 47,
+      "losses": 1,
+      "p_one_sided": 1.7408297026122455e-13,
+      "direction": "treatment"
+    },
+    {
+      "treatment": "randfit_128",
+      "control": "ksr18_linear",
+      "wins": 46,
+      "losses": 2,
+      "p_one_sided": 4.1815439999481896e-12,
+      "direction": "treatment"
+    },
+    {
+      "treatment": "engine",
+      "control": "engine_nofit",
+      "wins": 47,
+      "losses": 1,
+      "p_one_sided": 1.7408297026122455e-13,
+      "direction": "treatment"
+    },
+    {
+      "treatment": "engine",
+      "control": "randfit_128",
+      "wins": 36,
+      "losses": 12,
+      "p_one_sided": 0.00035863483669729135,
+      "direction": "treatment"
+    },
+    {
+      "treatment": "engine",
+      "control": "randfit_256",
+      "wins": 30,
+      "losses": 18,
+      "p_one_sided": 0.055701445530509375,
+      "direction": "treatment"
+    }
+  ],
+  "compute": {
+    "engine_mean_seconds_per_task": 24.4,
+    "randfit128_mean_seconds_per_task": 1.13,
+    "engine_mean_sympy_pruned_uncharged": 204.5
+  },
+  "conclusion": "KSR-18 H2/H3 compared a ridge-fitted engine against raw random genomes. Ridge fitting alone (random+fit) reproduces the 47/1 win over raw random and wins 46/2 over linear. At equal candidate count the engine still beats random+fit 36/12 (p=3.6e-4); against 2x candidates the difference is 30/18 (p=0.056) and the engine uses ~22x the wall-clock because SymPy-deduplicated candidates are not charged. KSR-18's sealed record is unchanged; this narrows what H2/H3 can be read to mean.",
+  "status_of_ksr18_record": "UNCHANGED (sealed OMEGA-000001628); interpretation narrowed by KSR-19"
+}
